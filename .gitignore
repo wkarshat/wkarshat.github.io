@@ -1,0 +1,204 @@
+# Ignore rules: languages, agent harnesses, build and test output, operating-system
+# and editor files, keys and secrets.
+
+# ============================================================================
+# Language, framework and harness
+# ============================================================================
+
+# Runtime and configuration locks; each language re-includes its dependency locks.
+*.lock
+
+# Python
+!uv.lock
+!poetry.lock
+!pdm.lock
+!Pipfile.lock
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.ipynb_checkpoints/
+
+# Rust
+!Cargo.lock
+target/
+**/*.rs.bk
+
+# Node.js (package-lock.json and pnpm-lock.yaml do not match *.lock)
+!yarn.lock
+!bun.lock
+node_modules/
+.npm/
+.pnpm-store/
+.next/
+.turbo/
+*.tsbuildinfo
+
+# PHP
+!composer.lock
+/vendor/
+composer.phar
+
+# C and C++
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.dSYM/
+CMakeFiles/
+CMakeCache.txt
+cmake-build-*/
+
+# Agent harnesses and tool configuration
+.claude/
+.codex/
+.cursor/
+.cursorignore
+.cursorindexingignore
+.gemini/
+.grok/
+.windsurf/
+.continue/
+.opencode/
+.openclaw/
+.kiro/
+.agents/
+.specstory/
+.codess/
+.aider*
+.mcp.json
+.envrc
+CLAUDE.local.md
+AGENTS.override.md
+
+# Opt-in: uncomment to track shared tool configuration. Never tracked: .claude/settings.local.json
+# (one person's grants and absolute paths) and .claude/worktrees/ (agent checkouts).
+# !.claude/
+# .claude/*
+# !.claude/skills/
+# !.claude/agents/
+# !.claude/commands/
+# !.claude/settings.json         permissions, hooks that run commands, env, model; review first
+# !.mcp.json                     starts MCP server processes
+# !.codex/
+# .codex/*
+# !.codex/config.toml            approval and sandbox defaults, MCP servers
+# !.codex/rules/                 command allow, prompt and forbidden rules
+# !.cursor/
+# .cursor/*
+# !.cursor/rules/
+# !.cursor/permissions.json      allowlisted commands run without asking
+# !.cursor/hooks.json            runs commands on agent events
+# !.cursor/mcp.json              starts MCP server processes
+# !.grok/
+# .grok/*
+# !.grok/config.toml             permission rules, MCP servers, plugins
+# !.grok/hooks/                  runs commands on agent events
+# !.envrc                        direnv runs it on entering the directory
+
+# ============================================================================
+# Temp and binary
+# ============================================================================
+/tmp/
+/temp/
+/build/
+/dist/
+/out/
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.tgz
+*.tar.gz
+*.zip
+*.7z
+*.bundle
+*.mirror/
+
+# ============================================================================
+# Test and log
+# ============================================================================
+/logs/
+*.log
+.pytest_cache/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+.coverage.*
+/htmlcov/
+/coverage/
+lcov.info
+*.profraw
+*.profdata
+/test-output/
+/test-results/
+
+# ============================================================================
+# Operating system and editor
+# ============================================================================
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.sublime-workspace
+
+# ============================================================================
+# Organization specific
+# ============================================================================
+# The owner's own tools and conventions, shared by all its repositories.
+
+# ============================================================================
+# Project specific
+# ============================================================================
+# Shared by the repositories of one project.
+
+# ============================================================================
+# Repository specific
+# ============================================================================
+# This repository's own generated or local files.
+
+# ============================================================================
+# Keys and secrets
+# ============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+# age encryption tool keys, by naming convention
+*.age-key
+# credential files, by naming convention
+*.auth
+id_rsa*
+id_ecdsa*
+id_ed25519*
+# public keys match the lines above; uncomment to track them
+# !*.pub
+.netrc
+.credentials.json
+secrets/
+credentials/
+*recovery-codes*
+Backup-codes-*
+wallet.dat
